@@ -1,0 +1,18 @@
+[project]
+name = "thesis-opus"
+version = "0.1.0"
+description = "Transfer learning for rice yield prediction: data-rich to data-poor SE Asia"
+authors = [{name = "Ali Sulas Hidayat", email = "sulashidayat@gmail.com"}]
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.uv]
+# Dependencies are added in Phase 2 onward. Day 1 keeps this minimal —
+# we don't yet know which model family / data backend is final.
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,72 @@
+# macOS
+.DS_Store
+._*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.eggs/
+*.egg-info/
+build/
+dist/
+
+# Environments / secrets
+.env
+.env.local
+*.pem
+*.key
+credentials*.json
+service-account*.json
+
+# Data — track via DVC, not git
+data/raw/*
+!data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Experiment outputs (track summaries via results/, not raw runs)
+experiments/*/runs/
+experiments/*/checkpoints/
+experiments/*/wandb/
+experiments/*/mlruns/
+
+# Notebooks — keep .ipynb but ignore checkpoints
+.ipynb_checkpoints/
+
+# LaTeX build artifacts
+manuscript/*.aux
+manuscript/*.log
+manuscript/*.out
+manuscript/*.toc
+manuscript/*.bbl
+manuscript/*.blg
+manuscript/*.bcf
+manuscript/*.run.xml
+manuscript/*.synctex.gz
+manuscript/*.fls
+manuscript/*.fdb_latexmk
+manuscript/_minted-*/
+
+# Tooling
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Claude Code local
+.claude/settings.local.json
