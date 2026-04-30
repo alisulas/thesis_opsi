@@ -92,14 +92,57 @@ When updating an existing decision (revision/reversal), add a new entry rather t
 - **Rationale**: Diverse model families catch different failure modes. Particularly valuable for novelty claims and overclaiming.
 - **Status**: Active for Phase 4-5 outputs.
 
+## D015 — Climate as measured covariate, not primary axis
+- **Date**: 2026-04-30
+- **Decision**: Data availability remains the primary axis of investigation. Climate and management treated as **measured covariates** entering domain-shift analysis. Soil deferred (D019).
+- **Rationale**: Q1 reviewer in RS / agronomy will flag climate as confounding for cross-region yield TL. Treating it as covariate addresses the concern without obscuring the practitioner-facing question. Phase 1 sharpening Issue 0.
+- **Status**: Active
+
+## D016 — Operational threshold = RMSE ≤ IQR of seasonal yield
+- **Date**: 2026-04-30
+- **Decision**: A model is operationally useful at $N$ if RMSE($N$) ≤ province-specific IQR of seasonal yield. $N^*$ requires the upper 95% bootstrap CI on RMSE also ≤ IQR. Sensitivity reported at 0.5×IQR, 1.5×IQR, 1σ.
+- **Rationale**: Anchors threshold to data-driven natural variability (defensible) instead of arbitrary 15% of mean (indefensible). IQR chosen over σ for robustness to yield-disaster outliers (flood, plant disease, reporting changes). Phase 1 sharpening Issue 1.
+- **Status**: Active. **Sub-decision pending**: IQR temporal window (full history / 10y / rolling) to be locked in Phase 2.
+
+## D017 — Gap 4 reframe: shift-to-data-requirement linkage as primary contribution
+- **Date**: 2026-04-30
+- **Decision**: Gap 4 reframed from "no prior linkage" (absence claim) to "this work introduces shift-to-data-requirement linkage as a primary methodological contribution" (constructive framing).
+- **Rationale**: Cannot defend absence-of-prior-work claim. Constructive framing positions the contribution positively. Phase 1 sharpening Issue 2.
+- **Status**: Active
+
+## D018 — Intra-country structure: 15 source-target pairs (5 provinces × 3 countries)
+- **Date**: 2026-04-30
+- **Decision**: Province-level analysis with 5 provinces per target country = 15 source-target pairs. Enables multivariate descriptive analysis of the shift-to-$N^*$ relationship instead of a 3-point comparison.
+- **Rationale**: 3-country comparison was statistically vacuous. 15 pairs is tractable. Phase 1 sharpening Issue 3.
+- **Status**: **Provisional** — Phase 2 must verify province-level yield data availability for all three target countries before this is locked. Fallback: admin-1 with district-level pooling.
+
+## D019 — ERA5-Land precipitation included; soil omitted
+- **Date**: 2026-04-30
+- **Decision**: Add ERA5-Land monthly precipitation aggregates as an input feature. Omit soil features (free but adds engineering overhead disproportionate to expected variance contribution).
+- **Rationale**: Precipitation is the dominant yield driver in monsoon SE Asia; excluding it invites desk rejection at agronomy / RS venues. Soil less central to seasonal variability and adds preprocessing overhead. Soil omission flagged as future work in proposal §7. Phase 1 sharpening Issue 4.
+- **Status**: Active
+
+## D020 — Method-family commitment: DL + GBM ablation
+- **Date**: 2026-04-30
+- **Decision**: Both deep-learning and gradient-boosting TL families evaluated under the same learning-curve framework, treated as a method-family dimension of analysis (not a horse-race). DL strategies: fine-tuning, DANN, CORAL/MMD. GBM TL strategies: source-only, source-pretrain + target re-fit, instance-weighted pooling.
+- **Rationale**: Aligns with the broader Gap 2 framing (learning curves rare across both families). DL-vs-GBM contrast is itself a literature contribution. Within each family, specific architecture/strategy chosen by Phase 3 baseline evidence. Phase 1 sharpening Issue 5.
+- **Status**: Active
+
+## D021 — Replace "first systematic" claims with specific contributions
+- **Date**: 2026-04-30
+- **Decision**: Proposal §7 contributions written as specific listed items ($N^*$ estimates, shift-to-$N^*$ mapping, DL-vs-GBM contrast, open pipeline). No "first" claims.
+- **Rationale**: "First" claims invite reviewers to find counterexamples and are rhetorically weak. Specific contributions land without that risk. Phase 1 sharpening Issue 6.
+- **Status**: Active
+
 ---
 
 ## Pending decisions (will become D-series entries when resolved)
 
-- Source domain final choice (USA vs Japan vs other) — Phase 2
-- Multi-target framing (pooled / leave-one-out / independent) — Phase 1
-- Modelling architecture (gradient boosting baseline + which DL family) — end of Phase 1
-- Operational accuracy threshold (RMSE 15% of mean vs country-specific) — Phase 1
-- Train/val/test split protocol — Phase 1
-- Weather/soil inclusion (yes/no, which source) — Phase 2
-- LaTeX journal template — end of Phase 4
+- **Source domain final choice** (USA vs Japan vs other) — Phase 2, after domain-shift measurement
+- **Province selection** (which 5 provinces per country, by what criterion) — Phase 2
+- **IQR temporal window** (full / 10y / rolling) — Phase 2
+- **Multi-target framing for learning-curve fits** (pool 15 pairs / leave-one-country-out / independent) — Phase 1
+- **Train/val/test split protocol** — Phase 1
+- **Specific DL architecture** within DL family (CNN-LSTM / TCN / small transformer) — Phase 3 baselines
+- **Specific GBM library** (XGBoost vs LightGBM) — Phase 3 baselines
+- **LaTeX journal template** — end of Phase 4
